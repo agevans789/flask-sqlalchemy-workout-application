@@ -1,10 +1,15 @@
 [[source]]
-url = "https://pypi.org/simple"
+url = "https://pypi.org"
 verify_ssl = true
 name = "pypi"
 
 [packages]
-sqlalchemy-serializer = "*"
+flask = "==2.2.2"
+flask-migrate = "==3.1.0"
+flask-sqlalchemy = "==3.0.3"
+werkzeug = "==2.2.2"
+importlib-metadata = "==6.0.0"
+importlib-resources = "==5.10.0"
 
 [dev-packages]
 
