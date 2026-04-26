@@ -2,6 +2,7 @@ from flask import Flask, request, make_response, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from models import db, Exercise, Workout, WorkoutExercise
+from datetime import datetime
 
 def create_app():
     app = Flask(__name__)
@@ -21,8 +22,10 @@ def create_app():
     @app.route('/workouts', methods=['POST'])
     def post_workout():
         data = request.get_json()
+        date_str = data.get('date')
+        actual_date = datetime.strptime(date_str, '%Y-%m-%d').date()
         new_workout = Workout(
-            date=data.get('date'), # Ensure your model handles string or date conversion
+            date=actual_date,
             duration_minutes=data.get('duration_minutes'),
             notes=data.get('notes')
         )
